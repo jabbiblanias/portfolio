@@ -44,15 +44,39 @@ const contactForm = document.getElementById('portfolio-contact');
 if (contactForm) {
     contactForm.addEventListener('submit', (e) => {
         e.preventDefault();
+        
         const btn = contactForm.querySelector('button');
-        btn.innerText = 'Sent Successfully!';
-        btn.style.background = '#10b981'; // Green feedback
-        contactForm.reset();
+        const originalText = btn.innerText;
+        btn.innerText = 'Sending...';
+        btn.disabled = true;
 
-        setTimeout(() => {
-            btn.innerText = 'Send Message';
-            btn.style.background = '';
-        }, 3000);
+        const formData = new FormData(contactForm);
+
+        fetch('https://api.web3forms.com/submit', {
+            method: 'POST',
+            body: formData
+        })
+        .then(async (response) => {
+            if (response.status == 200) {
+                btn.innerText = 'Sent Successfully!';
+                btn.style.background = '#10b981'; // Green feedback
+                contactForm.reset();
+            } else {
+                btn.innerText = 'Error sending message';
+                btn.style.background = '#ef4444'; // Red feedback
+            }
+        })
+        .catch(error => {
+            btn.innerText = 'Error sending message';
+            btn.style.background = '#ef4444'; 
+        })
+        .finally(() => {
+            setTimeout(() => {
+                btn.innerText = originalText;
+                btn.style.background = '';
+                btn.disabled = false;
+            }, 3000);
+        });
     });
 }
 

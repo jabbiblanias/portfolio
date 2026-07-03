@@ -397,7 +397,7 @@ section {
 /* Projects Grid - Minimalist */
 .projects-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
     gap: var(--spacing-lg);
 }
 
@@ -718,4 +718,57 @@ footer {
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
     border: 1px solid var(--border-color);
+}
+
+/* Responsive adjustments for smaller devices */
+@media (max-width: 768px) {
+    nav {
+        padding: var(--spacing-md) 5%;
+    }
+    nav.scrolled {
+        padding: var(--spacing-sm) 5%;
+    }
+    .nav-container {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    .nav-links {
+        gap: 1rem;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    section, footer {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+    .hero-btns {
+        flex-direction: column;
+        width: 100%;
+        gap: 1rem;
+    }
+    .hero-btns .btn {
+        width: 100%;
+        text-align: center;
+        box-sizing: border-box;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero h1 {
+        font-size: 2.25rem;
+    }
+    .profile-pic {
+        width: 180px;
+        height: 180px;
+    }
+    .section-title {
+        font-size: 1.75rem;
+    }
+    .contact-form {
+        padding: 1.5rem;
+    }
+    .modal-content {
+        padding: 1.5rem;
+        padding-top: 4rem;
+    }
 }

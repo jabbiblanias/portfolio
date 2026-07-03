@@ -36,9 +36,9 @@
         <div class="hero-orb" style="bottom: 10%; right: 20%; width: 400px; height: 400px; background: radial-gradient(circle, var(--accent-secondary), transparent 70%); animation-delay: -7s;"></div>
         <div class="hero-container fade-in">
             <div class="hero-content">
-                <span class="greeting">Backend Developer</span>
+                <span class="greeting">Software Engineer</span>
                 <h1>John April</h1>
-                <p class="bio">I architect and build <strong>robust, scalable, and secure backend systems</strong> that power high-performance digital experiences.</p>
+                <p class="bio">I architect and build <strong>robust, scalable, and secure software systems</strong> that power high-performance digital experiences.</p>
                 <div class="hero-btns">
                     <a href="#projects" class="btn btn-primary">View My Work</a>
                     <a href="#contact" class="btn btn-outline">Let's Talk</a>
@@ -53,15 +53,60 @@
     <!-- Skills Section -->
     <section id="skills" class="reveal">
         <h2 class="section-title">Technical Expertise</h2>
-        <div class="skills-grid stack-tags">
-            <div class="tech-tag">Node.js & Express</div>
-            <div class="tech-tag">Python & Django</div>
-            <div class="tech-tag">Java & Spring Boot</div>
-            <div class="tech-tag">PostgreSQL / MySQL</div>
-            <div class="tech-tag">MongoDB / Redis</div>
-            <div class="tech-tag">Docker & Kubernetes</div>
-            <div class="tech-tag">AWS / Cloud Infrastructure</div>
-            <div class="tech-tag">API Design & Microservices</div>
+        
+        <div style="max-width: 1000px; margin: 0 auto; display: flex; flex-direction: column; gap: 3rem;">
+            
+            <div class="skill-category">
+                <h3 style="text-align: center; color: var(--accent-secondary); margin-bottom: 1.5rem; font-size: 1.5rem;">Languages</h3>
+                <div class="stack-tags">
+                    <div class="tech-tag">Python</div>
+                    <div class="tech-tag">JavaScript</div>
+                    <div class="tech-tag">Java</div>
+                    <div class="tech-tag">C#</div>
+                    <div class="tech-tag">SQL</div>
+                    <div class="tech-tag">PHP</div>
+                </div>
+            </div>
+
+            <div class="skill-category">
+                <h3 style="text-align: center; color: var(--accent-secondary); margin-bottom: 1.5rem; font-size: 1.5rem;">Frameworks</h3>
+                <div class="stack-tags">
+                    <div class="tech-tag">React</div>
+                    <div class="tech-tag">Django</div>
+                    <div class="tech-tag">Laravel</div>
+                    <div class="tech-tag">Express.js</div>
+                </div>
+            </div>
+
+            <div class="skill-category">
+                <h3 style="text-align: center; color: var(--accent-secondary); margin-bottom: 1.5rem; font-size: 1.5rem;">Databases</h3>
+                <div class="stack-tags">
+                    <div class="tech-tag">Microsoft SQL Server</div>
+                    <div class="tech-tag">MySQL</div>
+                    <div class="tech-tag">PostgreSQL</div>
+                    <div class="tech-tag">MongoDB</div>
+                </div>
+            </div>
+
+            <div class="skill-category">
+                <h3 style="text-align: center; color: var(--accent-secondary); margin-bottom: 1.5rem; font-size: 1.5rem;">Developer Tools</h3>
+                <div class="stack-tags">
+                    <div class="tech-tag">Git</div>
+                    <div class="tech-tag">Github</div>
+                    <div class="tech-tag">Visual Studio Code</div>
+                    <div class="tech-tag">Visual Studio</div>
+                    <div class="tech-tag">IntelliJ IDEA</div>
+                    <div class="tech-tag">Android Studio</div>
+                </div>
+            </div>
+
+            <div class="skill-category">
+                <h3 style="text-align: center; color: var(--accent-secondary); margin-bottom: 1.5rem; font-size: 1.5rem;">Enterprise Applications</h3>
+                <div class="stack-tags">
+                    <div class="tech-tag">SAP S/4HANA</div>
+                </div>
+            </div>
+
         </div>
     </section>
 
@@ -167,18 +212,19 @@
                 </div>
             </div>
             <div class="contact-form">
-                <form id="portfolio-contact">
+                <form id="portfolio-contact" action="https://api.web3forms.com/submit" method="POST">
+                    <input type="hidden" name="access_key" value="2c2e3143-889a-4323-8ef3-5dca33c0a60c">
                     <div class="input-group">
                         <label for="name" style="display: block; margin-bottom: 0.5rem; color: var(--text-secondary);">Name</label>
-                        <input type="text" id="name" required placeholder="Your Name">
+                        <input type="text" id="name" name="name" required placeholder="Your Name">
                     </div>
                     <div class="input-group" style="margin-top: 1rem;">
                         <label for="email" style="display: block; margin-bottom: 0.5rem; color: var(--text-secondary);">Email</label>
-                        <input type="email" id="email" required placeholder="your.email@example.com">
+                        <input type="email" id="email" name="email" required placeholder="your.email@example.com">
                     </div>
                     <div class="input-group" style="margin-top: 1rem;">
                         <label for="message" style="display: block; margin-bottom: 0.5rem; color: var(--text-secondary);">Message</label>
-                        <textarea id="message" rows="5" required placeholder="Let's build something amazing together..."></textarea>
+                        <textarea id="message" name="message" rows="5" required placeholder="Let's build something amazing together..."></textarea>
                     </div>
                     <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1.5rem;">Send Message</button>
                 </form>
