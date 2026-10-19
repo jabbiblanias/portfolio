@@ -1,25 +1,45 @@
-// Navbar Scroll Effect
+// Navbar Scroll Effect & Active Nav Link Highlighter
+const navLinks = document.querySelectorAll('.nav-links a');
+const sections = document.querySelectorAll('section[id]');
+const navbar = document.getElementById('navbar');
+
 window.addEventListener('scroll', () => {
-    const navbar = document.querySelector('nav');
     if (window.scrollY > 20) {
         navbar.classList.add('scrolled');
     } else {
         navbar.classList.remove('scrolled');
     }
+
+    // Update active nav link based on scroll position
+    let currentSection = '';
+    const scrollPos = window.scrollY + 120;
+
+    sections.forEach(section => {
+        const top = section.offsetTop;
+        const height = section.offsetHeight;
+        if (scrollPos >= top && scrollPos < top + height) {
+            currentSection = section.getAttribute('id');
+        }
+    });
+
+    if (currentSection) {
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === `#${currentSection}`) {
+                link.classList.add('active');
+            }
+        });
+    }
 });
 
 // Scroll Reveal Animations
-const observerOptions = {
-    threshold: 0.1
-};
-
 const revealObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
             entry.target.classList.add('active');
         }
     });
-}, observerOptions);
+}, { threshold: 0.1 });
 
 document.querySelectorAll('.reveal').forEach(el => {
     revealObserver.observe(el);
@@ -28,9 +48,12 @@ document.querySelectorAll('.reveal').forEach(el => {
 // Smooth Scroll for Anchors
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
-        e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
+        const targetId = this.getAttribute('href');
+        if (targetId === '#' || targetId === '') return;
+        
+        const target = document.querySelector(targetId);
         if (target) {
+            e.preventDefault();
             window.scrollTo({
                 top: target.offsetTop - 70,
                 behavior: 'smooth'
@@ -39,15 +62,15 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     });
 });
 
-// Form Feedback
+// Contact Form Web3Forms Feedback
 const contactForm = document.getElementById('portfolio-contact');
 if (contactForm) {
     contactForm.addEventListener('submit', (e) => {
         e.preventDefault();
         
-        const btn = contactForm.querySelector('button');
-        const originalText = btn.innerText;
-        btn.innerText = 'Sending...';
+        const btn = contactForm.querySelector('button[type="submit"]');
+        const originalText = btn.innerHTML;
+        btn.innerHTML = 'Sending...';
         btn.disabled = true;
 
         const formData = new FormData(contactForm);
@@ -57,58 +80,30 @@ if (contactForm) {
             body: formData
         })
         .then(async (response) => {
-            if (response.status == 200) {
-                btn.innerText = 'Sent Successfully!';
-                btn.style.background = '#10b981'; // Green feedback
+            if (response.status === 200) {
+                btn.innerHTML = 'Sent Successfully! &check;';
+                btn.style.backgroundColor = '#10b981';
                 contactForm.reset();
             } else {
-                btn.innerText = 'Error sending message';
-                btn.style.background = '#ef4444'; // Red feedback
+                btn.innerHTML = 'Error sending message';
+                btn.style.backgroundColor = '#ef4444';
             }
         })
-        .catch(error => {
-            btn.innerText = 'Error sending message';
-            btn.style.background = '#ef4444'; 
+        .catch(() => {
+            btn.innerHTML = 'Error sending message';
+            btn.style.backgroundColor = '#ef4444';
         })
         .finally(() => {
             setTimeout(() => {
-                btn.innerText = originalText;
-                btn.style.background = '';
+                btn.innerHTML = originalText;
+                btn.style.backgroundColor = '';
                 btn.disabled = false;
-            }, 3000);
+            }, 3500);
         });
     });
 }
 
-// View All Projects Logic
-const viewAllBtn = document.getElementById('view-all-projects-btn');
-const projectCards = document.querySelectorAll('.project-card');
-
-if (viewAllBtn && projectCards.length > 3) {
-    // Hide projects beyond the first 3 initially
-    for (let i = 3; i < projectCards.length; i++) {
-        projectCards[i].classList.add('hidden-project');
-    }
-
-    viewAllBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        const isHidden = projectCards[3].classList.contains('hidden-project');
-        
-        for (let i = 3; i < projectCards.length; i++) {
-            if (isHidden) {
-                projectCards[i].classList.remove('hidden-project');
-                // Ensure reveal animation triggers if scrolled into view
-                projectCards[i].classList.add('active'); 
-            } else {
-                projectCards[i].classList.add('hidden-project');
-            }
-        }
-
-        viewAllBtn.innerText = isHidden ? 'Show Less' : 'View All Projects';
-    });
-}
-
-// Project Modal Logic
+// Project Details & Modal Data
 const modal = document.getElementById('project-modal');
 const modalBody = document.getElementById('modal-body');
 const closeBtn = document.querySelector('.close-modal');
@@ -121,7 +116,7 @@ const projectData = {
             "assets/img/ems-employees.png",
             "assets/img/ems-daily-attendance.png"
         ],
-        desc: "A simple application made when I was in 3rd year college for semester project. It was developed using C# and SQL Server. It is a desktop application that is used to manage employee information and monitor their attendance."
+        desc: "A desktop application engineered with C# and Microsoft SQL Server to manage employee records, organizational departments, and daily attendance tracking. Created for streamlined corporate administration and automated logging."
     },
     ewabb: {
         title: "EWABB Financial Management System",
@@ -130,14 +125,18 @@ const projectData = {
             "assets/img/ewabb-admin-loans.png",
             "assets/img/ewabb-admin-financial-reports.png"
         ],
-        desc: "A web-based system for managing financial information and monitoring transactions. The primary objective of EWABB Financial Management System with Forecasting is to provide a reliable and efficient platform that simplifies and organizes financial tasks such as tracking savings, loans, and investments while reducing errors, enhancing transparency, and supporting the organization’s growth through accurate, timely, and accessible financial information."
+        desc: "A comprehensive web-based platform with predictive forecasting for managing financial operations. The system simplifies and organizes tracking of member savings, loan applications, and investment portfolios while reducing manual reconciliation errors, enhancing transparency, and providing accessible financial reporting."
     },
     rpts: {
         title: "Regional Project Tracking System",
-        images: ["assets/img/rpts-landing.png", "assets/img/rpts-charts.png", "assets/img/rpts-projects.png"],
+        images: [
+            "assets/img/rpts-landing.png",
+            "assets/img/rpts-charts.png",
+            "assets/img/rpts-projects.png"
+        ],
         desc: [
-            "The Regional Project Tracking System (RPTS) is a system database containing the priority programs, activities, and projects (PAPs) of regional line agencies, government owned and controlled corporations, and state universities and colleges in the Bicol region that are included in the Regional Development Investment Program (RDIP) 2023-2028.",
-            "It is being developed to facilitate the tracking and updating of PAPs and can generate reports as well as investment programming-related documents such as the RDIP, status of RDC-endorsed projects, and list of projects per province/district/city/municipality, among others."
+            "The Regional Project Tracking System (RPTS) is a centralized database containing priority programs, activities, and projects (PAPs) of regional line agencies, government-owned corporations, and state universities in the Bicol region under the Regional Development Investment Program (RDIP).",
+            "It facilitates end-to-end monitoring and status updates of PAPs, automatically generating investment programming documents, RDC-endorsed project reports, and district-level project breakdowns."
         ]
     },
     restaurant: {
@@ -150,83 +149,112 @@ const projectData = {
             "assets/img/resto-kitchen-orders.png",
             "assets/img/resto-cashier-payments.png"
         ],
+        demoUrl: "https://restaurant-system-dusky.vercel.app/",
         desc: [
-            "The Restaurant Management System is a full-stack web application built with React and Node.js that streamlines end-to-end restaurant operations. It features a robust real-time order tracking pipeline where kitchen staff receive live updates as orders are placed directly by customers via table-specific QR codes or entered by staff — seamlessly routing tickets from pending to ready and eliminating manual coordination errors.",
-            "What sets this system apart is its comprehensive role-based access control with dedicated, secure portals for administrators, cashiers, waiters, and kitchen staff. Admins can dynamically manage menu items with live availability toggles and configure system settings, while the interactive reservation module lets staff manage seating through a visual floor plan. The system is rounded out with a streamlined checkout process for cashiers and a sales analytics dashboard with chart-based reporting to help restaurant owners make data-driven decisions."
+            "A full-stack restaurant operations platform built with React and Node.js. It features live order routing where kitchen staff receive real-time tickets as orders are placed directly by customers via table QR codes or entered by waitstaff.",
+            "Features comprehensive role-based access control with dedicated portals for admins, cashiers, waitstaff, and kitchen teams, including visual floor plan reservation management, menu availability toggling, and business analytics dashboards."
         ]
     }
 };
 
-document.querySelectorAll('.learn-more-btn').forEach(button => {
-    button.addEventListener('click', (e) => {
-        const projectCard = e.target.closest('.project-card');
-        const projectId = projectCard.getAttribute('data-project');
-        const data = projectData[projectId];
+function openProjectModal(projectId) {
+    const data = projectData[projectId];
+    if (!data) return;
 
-        if (data) {
-            const imagesHtml = data.images.map(img => `<img src="${img}" alt="${data.title}">`).join('');
-            const dotsHtml = data.images.map((_, i) => `<div class="dot ${i === 0 ? 'active' : ''}" data-index="${i}"></div>`).join('');
+    const imagesHtml = data.images.map(img => `<img src="${img}" alt="${data.title}">`).join('');
+    const dotsHtml = data.images.map((_, i) => `<div class="dot ${i === 0 ? 'active' : ''}" data-index="${i}"></div>`).join('');
+    const descHtml = (Array.isArray(data.desc) ? data.desc : [data.desc])
+        .map(para => `<p style="margin-bottom: 1rem;">${para}</p>`)
+        .join('');
 
-            const descHtml = (Array.isArray(data.desc) ? data.desc : [data.desc])
-                .map(para => `<p style="margin-bottom: 1rem;">${para}</p>`)
-                .join('');
+    const demoButtonHtml = data.demoUrl 
+        ? `<div style="margin-top: 1.5rem;"><a href="${data.demoUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Open Live Demo ↗</a></div>`
+        : '';
 
-            modalBody.innerHTML = `
-                <div class="modal-body-content">
-                    <h2 style="margin-bottom: 1rem;">${data.title}</h2>
-                    <div style="margin-bottom: 2rem;">${descHtml}</div>
-                    
-                    <div class="modal-slider">
-                        <div class="slider-track">
-                            ${imagesHtml}
-                        </div>
-                    </div>
-                    <div class="slider-dots">
-                        ${dotsHtml}
-                    </div>
+    modalBody.innerHTML = `
+        <div class="modal-body-content">
+            <h2>${data.title}</h2>
+            <div>${descHtml}</div>
+            
+            <div class="modal-slider">
+                <div class="slider-track">
+                    ${imagesHtml}
                 </div>
-            `;
+            </div>
+            <div class="slider-dots">
+                ${dotsHtml}
+            </div>
 
-            // Slider Logic
-            const slider = modalBody.querySelector('.modal-slider');
-            const dots = modalBody.querySelectorAll('.dot');
+            ${demoButtonHtml}
+        </div>
+    `;
 
-            const updateDots = (index) => {
-                dots.forEach(d => d.classList.remove('active'));
-                if (dots[index]) dots[index].classList.add('active');
-            };
+    // Slider logic
+    const slider = modalBody.querySelector('.modal-slider');
+    const dots = modalBody.querySelectorAll('.dot');
 
-            // Dot clicks to scroll
-            dots.forEach(dot => {
-                dot.addEventListener('click', () => {
-                    const index = parseInt(dot.getAttribute('data-index'));
-                    slider.scrollTo({
-                        left: index * slider.offsetWidth,
-                        behavior: 'smooth'
-                    });
-                });
+    const updateDots = (index) => {
+        dots.forEach(d => d.classList.remove('active'));
+        if (dots[index]) dots[index].classList.add('active');
+    };
+
+    dots.forEach(dot => {
+        dot.addEventListener('click', () => {
+            const index = parseInt(dot.getAttribute('data-index'));
+            slider.scrollTo({
+                left: index * slider.offsetWidth,
+                behavior: 'smooth'
             });
+        });
+    });
 
-            // Sync dots on scroll
-            slider.addEventListener('scroll', () => {
-                const index = Math.round(slider.scrollLeft / slider.offsetWidth);
-                updateDots(index);
-            });
+    slider.addEventListener('scroll', () => {
+        const index = Math.round(slider.scrollLeft / slider.offsetWidth);
+        updateDots(index);
+    });
 
-            modal.style.display = 'block';
-            document.body.style.overflow = 'hidden'; // Prevent scrolling
+    modal.style.display = 'block';
+    document.body.style.overflow = 'hidden';
+}
+
+function closeProjectModal() {
+    modal.style.display = 'none';
+    document.body.style.overflow = 'auto';
+}
+
+// Project Card Event Listeners
+document.querySelectorAll('.project-card').forEach(card => {
+    card.addEventListener('click', (e) => {
+        // If clicking on the external live demo link, let default link action proceed
+        if (e.target.closest('.live-demo-link')) {
+            return;
+        }
+        const projectId = card.getAttribute('data-project');
+        openProjectModal(projectId);
+    });
+
+    // Support keyboard enter / spacebar
+    card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            const projectId = card.getAttribute('data-project');
+            openProjectModal(projectId);
         }
     });
 });
 
-closeBtn.addEventListener('click', () => {
-    modal.style.display = 'none';
-    document.body.style.overflow = 'auto';
-});
+if (closeBtn) {
+    closeBtn.addEventListener('click', closeProjectModal);
+}
 
 window.addEventListener('click', (event) => {
-    if (event.target == modal) {
-        modal.style.display = 'none';
-        document.body.style.overflow = 'auto';
+    if (event.target === modal) {
+        closeProjectModal();
+    }
+});
+
+window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal.style.display === 'block') {
+        closeProjectModal();
     }
 });
